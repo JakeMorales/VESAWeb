@@ -52,3 +52,8 @@ Thumbs.db
 # Local tooling state
 .claude/
 scripts/.scrim-cache/
+
+# wrangler dry-run bundle
+/dist-worker
+.dev.vars
+.wrangler/

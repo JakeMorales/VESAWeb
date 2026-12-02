@@ -17,10 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20.x
+      # Node 22: Wrangler 4 needs it; Angular 18 supports it.
+      - name: Set up Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: '22.x'
 
       - name: Cache node_modules
         uses: actions/cache@v4
@@ -33,6 +34,14 @@ jobs:
 
       - name: Build (production)
         run: npx ng build --configuration production
+
+      # The Worker (worker/src) must type-check and bundle for Cloudflare without
+      # Node compatibility; this is the same bundle Workers Builds deploys.
+      - name: Worker type-check
+        run: npm run worker:check
+
+      - name: Worker bundle (dry run)
+        run: npm run worker:bundle
 
       # ChromeHeadlessNoSandbox is a custom launcher defined in karma.conf.cjs.
       # The .cjs extension is required because package.json uses "type": "module" (ESM),

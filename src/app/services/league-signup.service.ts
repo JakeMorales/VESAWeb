@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, from } from 'rxjs';
 
 /**
- * Same-origin Cloudflare Worker route (worker/index.js) that appends the row
+ * Same-origin Cloudflare Worker route (worker/src/league-signup.ts) that appends the row
  * to the signup sheet using a service-account credential held server-side.
  * See DEPLOYMENT.md "League signup -> Google Sheet".
  */
