@@ -37,7 +37,7 @@ import { ChipComponent, IconComponent, SectionHeaderComponent } from '../ui';
             <h3>Ratings <app-chip>Calibrating</app-chip></h3>
             <p>
               An MMR built from every game you play — kills, placement, and
-              strength of lobby. Rolling out across Season 15.
+              strength of lobby. Rolling out across Season 16.
             </p>
           </a>
         } @else {
@@ -46,7 +46,7 @@ import { ChipComponent, IconComponent, SectionHeaderComponent } from '../ui';
             <h3>Ratings <app-chip>Calibrating</app-chip></h3>
             <p>
               An MMR built from every game you play — kills, placement, and
-              strength of lobby. Rolling out across Season 15.
+              strength of lobby. Rolling out across Season 16.
             </p>
           </div>
         }
