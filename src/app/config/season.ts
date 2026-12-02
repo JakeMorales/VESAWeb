@@ -17,11 +17,16 @@ export interface ScheduleEntry {
   slots?: MatchDaySlot[]; // multi-date entries: placement week, regular weeks, MP
 }
 
-export const CURRENT_SEASON = 15;
+export const CURRENT_SEASON = 16;
 
-export const SIGNUPS_OPEN = new Date('2026-07-22T00:00:00-04:00');
-export const SIGNUPS_CLOSE = new Date('2026-08-06T00:00:00-04:00');
+// December–March is Eastern Standard Time (-05:00); DST starts 2027-03-14,
+// after the award show.
+export const SIGNUPS_OPEN = new Date('2026-12-13T00:00:00-05:00');
+export const SIGNUPS_CLOSE = new Date('2026-12-28T00:00:00-05:00');
 
+// Same shape as Season 15: 15-day signup window, two weeks of Mon/Wed
+// placements, six regular weeks plus one holiday BYE, Match Point, then a
+// Saturday award show. Placements skip the Christmas/New Year week.
 // Division day assignments — Monday: III/V/VIII, Wednesday: II/IV/VII, Thursday: I/VI
 export const SEASON_SCHEDULE: ScheduleEntry[] = [
   {
@@ -38,84 +43,84 @@ export const SEASON_SCHEDULE: ScheduleEntry[] = [
     label: 'Placements',
     type: 'placement',
     slots: [
-      { date: new Date('2026-08-10T20:00:00-04:00'), divisions: 'All Divisions' },
-      { date: new Date('2026-08-12T20:00:00-04:00'), divisions: 'All Divisions' },
-      { date: new Date('2026-08-17T20:00:00-04:00'), divisions: 'All Divisions' },
-      { date: new Date('2026-08-19T20:00:00-04:00'), divisions: 'All Divisions' },
+      { date: new Date('2027-01-04T20:00:00-05:00'), divisions: 'All Divisions' },
+      { date: new Date('2027-01-06T20:00:00-05:00'), divisions: 'All Divisions' },
+      { date: new Date('2027-01-11T20:00:00-05:00'), divisions: 'All Divisions' },
+      { date: new Date('2027-01-13T20:00:00-05:00'), divisions: 'All Divisions' },
     ],
   },
   {
     label: 'Week 1',
     type: 'regular',
     slots: [
-      { date: new Date('2026-08-24T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-08-26T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-08-27T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-01-18T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-01-20T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-01-21T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
   },
   {
     label: 'Week 2',
     type: 'regular',
     slots: [
-      { date: new Date('2026-08-31T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-09-02T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-09-03T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-01-25T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-01-27T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-01-28T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
-  },
-  {
-    label: 'BYE Week (Labor Day)',
-    type: 'break',
-    date: new Date('2026-09-07T00:00:00-04:00'),
   },
   {
     label: 'Week 3',
     type: 'regular',
     slots: [
-      { date: new Date('2026-09-14T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-09-16T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-09-17T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-02-01T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-02-03T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-02-04T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
   },
   {
     label: 'Week 4',
     type: 'regular',
     slots: [
-      { date: new Date('2026-09-21T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-09-23T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-09-24T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-02-08T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-02-10T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-02-11T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
+  },
+  {
+    label: "BYE Week (Presidents' Day)",
+    type: 'break',
+    date: new Date('2027-02-15T00:00:00-05:00'),
   },
   {
     label: 'Week 5',
     type: 'regular',
     slots: [
-      { date: new Date('2026-09-28T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-09-30T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-10-01T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-02-22T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-02-24T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-02-25T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
   },
   {
     label: 'Week 6',
     type: 'regular',
     slots: [
-      { date: new Date('2026-10-05T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-10-07T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-10-08T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-03-01T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-03-03T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-03-04T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
   },
   {
     label: 'Match Point',
     type: 'match-point',
     slots: [
-      { date: new Date('2026-10-12T20:00:00-04:00'), divisions: 'Div III, V & VIII' },
-      { date: new Date('2026-10-14T20:00:00-04:00'), divisions: 'Div II, IV & VII' },
-      { date: new Date('2026-10-15T20:00:00-04:00'), divisions: 'Div I & VI' },
+      { date: new Date('2027-03-08T20:00:00-05:00'), divisions: 'Div III, V & VIII' },
+      { date: new Date('2027-03-10T20:00:00-05:00'), divisions: 'Div II, IV & VII' },
+      { date: new Date('2027-03-11T20:00:00-05:00'), divisions: 'Div I & VI' },
     ],
   },
   {
     label: `Season ${CURRENT_SEASON} Award Show`,
     type: 'award',
-    date: new Date('2026-10-17T00:00:00-04:00'),
+    date: new Date('2027-03-13T00:00:00-05:00'),
   },
 ];
 

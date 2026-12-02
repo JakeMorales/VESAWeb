@@ -30,7 +30,7 @@ interface Star {
       <div class="gridfloor" aria-hidden="true"></div>
       <div class="wrap hero-content">
         <p class="eyebrow rise"><span class="tick">▸</span> APEX LEGENDS · COMPETITIVE LEAGUE &amp; SCRIMS</p>
-        <h1 class="rise d1">Season 15 is<br />go for launch<span class="dot">.</span></h1>
+        <h1 class="rise d1">Season {{ season }} is<br />go for launch<span class="dot">.</span></h1>
         <p class="lede rise d2">
           {{ divisionCount ?? '—' }} divisions. Six weeks. Every kill, every
           placement, and every rating point tracked from lobby to Match Point.
@@ -40,7 +40,7 @@ interface Star {
             class="btn primary"
             routerLink="/league/signup"
           >Register your team</a>
-          <a class="btn ghost" routerLink="/league">Season 14 results</a>
+          <a class="btn ghost" routerLink="/league">League results</a>
         </div>
       </div>
     </section>
@@ -159,6 +159,8 @@ interface Star {
   `]
 })
 export class HomeHeroComponent implements AfterViewInit, OnDestroy {
+  protected readonly season = CURRENT_SEASON;
+
   @Input() totalPlayers!: number;
   @Input() totalGames!: number;
   @Input() totalMatches!: number;
