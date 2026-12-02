@@ -2,7 +2,7 @@
 
 VESAWeb is deployed as a **Cloudflare Worker** that serves the Angular
 static build and proxies external API calls (see `wrangler.jsonc` and
-`worker/index.js`), in two environments: **https://dev.vesa.gg** (dev) and
+`worker/src/`), in two environments: **https://dev.vesa.gg** (dev) and
 **https://vesa.gg** (prod).
 
 ## Architecture
@@ -17,7 +17,7 @@ static build and proxies external API calls (see `wrangler.jsonc` and
 
 > **Transitional:** the HuggingFace proxy routes exist only until the Nhost
 > migration (#39) makes Nhost the primary data source. When that lands, delete
-> the HF entries from `worker/index.js` and `proxy.conf.json`.
+> the HF entries from `worker/src/proxies.ts` and `proxy.conf.json`.
 
 ## Environments and branch flow
 
@@ -74,7 +74,7 @@ static build and proxies external API calls (see `wrangler.jsonc` and
 
 ## League signup → Google Sheet
 
-`/api/league-signup` (`worker/index.js`) appends a row to the "Discord
+`/api/league-signup` (`worker/src/league-signup.ts`) appends a row to the "Discord
 Submittals" tab of the league signup sheet, in the exact column order the
 Discord bot's `/league-signup` command uses — see
 `src/app/services/league-signup.service.ts` for the row-building code. This
@@ -110,10 +110,18 @@ Cloudflare **Rate Limiting Rule** (Security → WAF) on `POST /api/league-signup
 — e.g. 5 requests/minute per IP — to blunt spam without any code changes,
 since the endpoint has no other abuse protection.
 
+## Worker code
+
+The Worker is TypeScript in `worker/src/` (Wrangler bundles it; no build
+step of its own). It uses `@vesa-gg/core/web`, the part of the shared core
+library that runs on Cloudflare: for example, `/api/league-signup` writes
+with core's `GoogleSheetsClient`. PR checks run `npm run worker:check`
+(type-check) and `npm run worker:bundle` (the same bundle Workers Builds
+deploys, as a dry run).
+
 ## Local deploys / debugging
 
-Wrangler 4 requires **Node 22+** (the repo currently targets Node 20 for
-Angular; both work with Angular 18). With Node 22 installed:
+Wrangler 4 requires **Node 22+** (CI uses Node 22; Angular 18 supports it). With Node 22 installed:
 
 ```sh
 npm run build

@@ -1,4 +1,4 @@
-// Cloudflare Worker config: serves the Angular build + API proxy (see worker/index.js).
+// Cloudflare Worker config: serves the Angular build + API proxy (see worker/src/index.ts).
 //
 // Two environments, both deployed by Cloudflare Workers Builds (see DEPLOYMENT.md):
 //   - top-level (prod):  worker "vesaweb",     vesa.gg + www.vesa.gg,  deploys from `release`
@@ -11,7 +11,7 @@
   // makes release deploys land on the dev worker and drag the vesa.gg
   // custom domains with them.
   "name": "vesaweb",
-  "main": "worker/index.js",
+  "main": "worker/src/index.ts",
   "compatibility_date": "2026-07-01",
   "assets": {
     "directory": "./dist/angular-app/browser",
@@ -31,7 +31,7 @@
   "observability": {
     "enabled": true
   },
-  // Non-secret config for the /api/league-signup route (worker/index.js).
+  // Non-secret config for the /api/league-signup route (worker/src/league-signup.ts).
   // GOOGLE_SERVICE_ACCOUNT_KEY is a per-environment Worker secret, not set here.
   "vars": {
     "LEAGUE_SIGNUP_SHEET_ID": "1fZfivipoR0X4Zp6q1v6UBVYozehChyx976ucAeBQRcc",
